@@ -1,0 +1,86 @@
+<div class="landing">
+  <nav class="nav">
+    <div class="brand">
+      <span class="shield-badge"><app-icon name="shield" [size]="20" /></span>
+      <span class="brand-word">AegisPay</span>
+    </div>
+    <div class="nav-right">
+      <a href="#features" class="nav-link">Features</a>
+      <button class="icon-btn" (click)="theme.toggle()" title="Toggle theme" type="button">
+        @if (theme.theme() === 'dark') {
+          <app-icon name="moon" [size]="18" />
+        } @else {
+          <app-icon name="sun" [size]="18" />
+        }
+      </button>
+      <button class="btn-ghost-nav" (click)="goLogin()" type="button">Log In</button>
+      <button class="btn-primary-nav" (click)="goSignup()" type="button">Sign Up</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">Protected by design</div>
+      <h1 class="hero-title">Banking that watches your back.</h1>
+      <p class="hero-sub">
+        Open an account, move money instantly, and see everything that happens to it &mdash; with
+        real-time fraud protection standing between you and anything that looks wrong.
+      </p>
+      <div class="hero-cta-row">
+        <button class="btn-primary-lg" (click)="goSignup()" type="button">Open an account</button>
+        <button class="btn-ghost-lg" (click)="goLogin()" type="button">Log In</button>
+      </div>
+      <div class="trust-row">
+        @for (item of trustItems; track item) {
+          <div class="trust-item">
+            <app-icon name="check" [size]="16" [strokeWidth]="2" />
+            <span>{{ item }}</span>
+          </div>
+        }
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="mock-card-back"></div>
+      <div class="mock-card">
+        <div class="mock-card-top">
+          <span class="mock-card-label">Savings Account</span>
+          <span class="mock-dot"></span>
+        </div>
+        <div class="mock-balance">&#8377;2,45,680.50</div>
+        <div class="mock-row">
+          <div class="mock-pill">+ &#8377;95,000.00 &middot; Salary</div>
+        </div>
+        <div class="mock-actions-row">
+          <div class="mock-btn-accent">Send Money</div>
+          <div class="mock-btn-ghost">Add Money</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="features" class="features">
+    <h2 class="section-title">Everything a modern bank account should do</h2>
+    <div class="feature-grid">
+      @for (feature of features; track feature.title) {
+        <div class="feature-card">
+          <div class="feature-icon-wrap"><app-icon [name]="feature.icon" [size]="20" /></div>
+          <div class="feature-title">{{ feature.title }}</div>
+          <div class="feature-body">{{ feature.body }}</div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="landing-footer">
+    <div class="brand">
+      <span class="shield-badge shield-badge--sm"><app-icon name="shield" [size]="14" [strokeWidth]="2" /></span>
+      <span class="footer-brand">AegisPay</span>
+    </div>
+    <div class="footer-links">
+      <span class="footer-note">New here?</span>
+      <a href="javascript:void(0)" (click)="goSignup()" class="footer-link">Open an account</a>
+      <a href="mailto:hello@aegispay.in" class="footer-link">Get in touch</a>
+    </div>
+    <div class="footer-copy">&copy; 2026 AegisPay. All rights reserved.</div>
+  </div>
+</div>

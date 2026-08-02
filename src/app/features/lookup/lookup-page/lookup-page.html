@@ -1,0 +1,130 @@
+<div class="page page--wide">
+  <h1 class="page-title">Account Lookup</h1>
+  <p class="page-sub">Search by account number, owner name, or email.</p>
+
+  <form class="search-row" (ngSubmit)="search()">
+    <input
+      type="text"
+      class="input"
+      [ngModel]="query()"
+      (ngModelChange)="query.set($event)"
+      name="query"
+      placeholder="Search accounts…"
+    />
+    <app-button variant="primary" type="submit" [disabled]="searching()">
+      {{ searching() ? 'Searching…' : 'Search' }}
+    </app-button>
+  </form>
+
+  @if (searchError()) {
+    <div class="error-text">{{ searchError() }}</div>
+  }
+
+  @if (results(); as r) {
+    <app-card padding="dense">
+      @if (r.content.length === 0) {
+        <p class="muted-note">No accounts matched "{{ query() }}".</p>
+      } @else {
+        <div class="results-list">
+          @for (account of r.content; track account.accountId) {
+            <button
+              class="result-row"
+              [class.result-row--active]="selected()?.accountId === account.accountId"
+              (click)="select(account)"
+              type="button"
+            >
+              <div class="result-main">
+                <span class="result-number">{{ maskAccountNumber(account.accountId) }}</span>
+                <span class="result-owner">{{ account.ownerName || account.ownerEmail || '—' }}</span>
+              </div>
+              <span class="result-type">{{ accountTypeLabel(account.accountType) }}</span>
+              <span class="result-balance">{{ formatInr(account.balance) }}</span>
+              <app-badge [tone]="account.status === 'ACTIVE' ? 'accent' : 'danger'">{{ account.status }}</app-badge>
+            </button>
+          }
+        </div>
+
+        <div class="pagination">
+          <button class="pagination-btn" [disabled]="r.number === 0" (click)="prevPage()" type="button">Previous</button>
+          <span class="pagination-status">Page {{ r.number + 1 }} of {{ r.totalPages || 1 }}</span>
+          <button class="pagination-btn" [disabled]="r.number + 1 >= r.totalPages" (click)="nextPage()" type="button">Next</button>
+        </div>
+      }
+    </app-card>
+  } @else if (hasSearched()) {
+    <p class="muted-note">Search didn't return any results.</p>
+  }
+
+  @if (selected(); as acct) {
+    <app-card>
+      <div class="detail-head">
+        <div>
+          <span class="account-type">{{ accountTypeLabel(acct.accountType) }}</span>
+          <h2 class="account-number">{{ maskAccountNumber(acct.accountId) }}</h2>
+        </div>
+        <div class="detail-head-actions">
+          <app-badge [tone]="acct.status === 'ACTIVE' ? 'accent' : 'danger'">{{ acct.status }}</app-badge>
+          <button class="close-btn" (click)="closeDetail()" type="button" title="Close">
+            <app-icon name="x-circle" [size]="20" />
+          </button>
+        </div>
+      </div>
+
+      <div class="owner-grid">
+        <div class="owner-field">
+          <span class="owner-label">Owner</span>
+          <span class="owner-value">{{ acct.ownerName || '—' }}</span>
+        </div>
+        <div class="owner-field">
+          <span class="owner-label">Email</span>
+          <span class="owner-value">{{ acct.ownerEmail || '—' }}</span>
+        </div>
+        <div class="owner-field">
+          <span class="owner-label">Balance</span>
+          <span class="owner-value">{{ formatInr(acct.balance) }}</span>
+        </div>
+        <div class="owner-field">
+          <span class="owner-label">Opened on</span>
+          <span class="owner-value">{{ formatDateTime(acct.createdAt) }}</span>
+        </div>
+      </div>
+
+      @if (authStore.role() === 'ADMIN') {
+        <div class="admin-actions">
+          <app-button
+            [variant]="acct.status === 'BLOCKED' ? 'primary' : 'danger-ghost'"
+            [disabled]="blockActionPending()"
+            (clicked)="toggleBlock()"
+          >
+            {{ blockActionPending() ? 'Updating…' : acct.status === 'BLOCKED' ? 'Unfreeze Account' : 'Freeze Account' }}
+          </app-button>
+        </div>
+      }
+
+      <div class="section">
+        <h3 class="section-title">Recent Ledger</h3>
+        @if (ledgerLoading()) {
+          <p class="muted-note">Loading ledger…</p>
+        } @else if (ledger(); as page) {
+          @if (page.content.length === 0) {
+            <p class="muted-note">No ledger entries yet.</p>
+          } @else {
+            <div class="ledger-list">
+              @for (entry of page.content; track entry.entryId) {
+                <button class="ledger-row" (click)="openReceipt(entry.transactionId)" type="button">
+                  <span class="ledger-type" [class.ledger-type--credit]="entry.entryType === 'CREDIT'">
+                    {{ entry.entryType === 'CREDIT' ? 'Credit' : 'Debit' }}
+                  </span>
+                  <span class="ledger-date">{{ formatDateTime(entry.createdAt) }}</span>
+                  <span class="ledger-amount" [class.ledger-amount--credit]="entry.entryType === 'CREDIT'">
+                    {{ entry.entryType === 'CREDIT' ? '+' : '−' }}{{ formatInr(entry.amount) }}
+                  </span>
+                </button>
+              }
+            </div>
+          }
+        }
+      </div>
+    </app-card>
+  }
+</div>

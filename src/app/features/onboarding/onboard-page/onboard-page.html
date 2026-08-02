@@ -1,0 +1,78 @@
+<div class="page">
+  <h1 class="page-title">Onboard Customer</h1>
+  <p class="page-sub">Open the door for a new customer -- they'll finish setting up their own login by entering an emailed code and choosing their own password, same as self sign-up.</p>
+
+  <app-card>
+    @if (!invitedEmail()) {
+      <form class="form" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label class="label" for="firstName">First name</label>
+          <input
+            id="firstName"
+            type="text"
+            class="input"
+            [ngModel]="firstName()"
+            (ngModelChange)="firstName.set($event)"
+            name="firstName"
+            placeholder="First name"
+          />
+        </div>
+        <div class="form-group">
+          <label class="label" for="lastName">Last name</label>
+          <input
+            id="lastName"
+            type="text"
+            class="input"
+            [ngModel]="lastName()"
+            (ngModelChange)="lastName.set($event)"
+            name="lastName"
+            placeholder="Last name"
+          />
+        </div>
+        <div class="form-group">
+          <label class="label" for="email">Email address</label>
+          <input
+            id="email"
+            type="text"
+            class="input"
+            [ngModel]="email()"
+            (ngModelChange)="email.set($event)"
+            name="email"
+            placeholder="customer@example.com"
+          />
+        </div>
+        <div class="form-group">
+          <label class="label" for="phone">Phone (optional)</label>
+          <input
+            id="phone"
+            type="text"
+            class="input"
+            [ngModel]="phone()"
+            (ngModelChange)="phone.set($event)"
+            name="phone"
+            placeholder="+91 90000 00000"
+          />
+        </div>
+
+        @if (error()) {
+          <div class="error-text">{{ error() }}</div>
+        }
+
+        <div class="form-actions">
+          <app-button variant="primary" type="submit" [disabled]="submitting()">
+            {{ submitting() ? 'Sending invite…' : 'Send Invitation' }}
+          </app-button>
+        </div>
+      </form>
+    } @else {
+      <div class="confirm-body">
+        <p class="confirm-title">Invitation sent</p>
+        <p class="confirm-copy">
+          If <strong>{{ invitedEmail() }}</strong> is eligible to register, we've sent it a verification
+          code. The customer can finish setting up their account from the Sign-Up page.
+        </p>
+        <app-button variant="primary" (clicked)="sendAnother()">Send Another Invitation</app-button>
+      </div>
+    }
+  </app-card>
+</div>

@@ -1,0 +1,5 @@
+@if (toastService.current(); as toast) {
+  <div class="toast" [class]="'toast--' + toast.kind">
+    {{ toast.message }}
+  </div>
+}

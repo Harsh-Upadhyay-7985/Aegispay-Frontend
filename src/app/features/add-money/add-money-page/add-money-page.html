@@ -1,0 +1,76 @@
+<div class="page">
+  <h1 class="page-title">Add Money</h1>
+  <p class="page-sub">Top up your account instantly using UPI, cards, or netbanking via Razorpay.</p>
+
+  @if (step() === 'form') {
+    <app-card>
+      @if (accountsLoading()) {
+        <p class="muted-note">Loading your accounts…</p>
+      } @else if (accounts().length === 0) {
+        <p class="muted-note">You don't have an active account to add money to.</p>
+      } @else {
+        <form class="form" (ngSubmit)="onSubmit()">
+          <div class="form-group">
+            <label class="label" for="account">To account</label>
+            <select
+              id="account"
+              class="input"
+              [ngModel]="selectedAccountId()"
+              (ngModelChange)="selectedAccountId.set($event)"
+              name="account"
+            >
+              <option value="" disabled>Select an account</option>
+              @for (account of accounts(); track account.accountId) {
+                <option [value]="account.accountId">
+                  {{ maskAccountNumber(account.accountId) }} — {{ formatInr(account.balance) }}
+                </option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="label" for="amount">Amount</label>
+            <input
+              id="amount"
+              type="number"
+              min="1"
+              step="0.01"
+              class="input"
+              [ngModel]="amount()"
+              (ngModelChange)="amount.set($event === '' ? null : +$event)"
+              name="amount"
+              placeholder="0.00"
+            />
+          </div>
+
+          @if (error()) {
+            <div class="error-text">{{ error() }}</div>
+          }
+
+          <div class="form-actions">
+            <app-button variant="ghost" type="button" (clicked)="goDashboard()">Cancel</app-button>
+            <app-button variant="primary" type="submit" [disabled]="submitting()">
+              {{ submitting() ? 'Preparing…' : 'Continue to Pay' }}
+            </app-button>
+          </div>
+        </form>
+      }
+    </app-card>
+  }
+
+  @if (step() === 'success') {
+    <app-card>
+      <div class="success-body">
+        <p class="success-title">Payment submitted</p>
+        <p class="success-copy">
+          Your payment is being processed. Your account balance will update automatically once it
+          completes — this usually takes just a few seconds.
+        </p>
+        <div class="form-actions">
+          <app-button variant="ghost" (clicked)="addAnother()">Add More</app-button>
+          <app-button variant="primary" (clicked)="goAccount()">View Account</app-button>
+        </div>
+      </div>
+    </app-card>
+  }
+</div>

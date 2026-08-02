@@ -1,0 +1,48 @@
+<div class="page">
+  <h1 class="page-title">Transaction History</h1>
+  <p class="page-sub">Every debit and credit across your accounts.</p>
+
+  <div class="filter-row">
+    <select
+      class="input"
+      [ngModel]="selectedAccountId()"
+      (ngModelChange)="onAccountChange($event)"
+    >
+      <option [value]="ALL_ACCOUNTS">All accounts</option>
+      @for (account of accounts(); track account.accountId) {
+        <option [value]="account.accountId">{{ maskAccountNumber(account.accountId) }}</option>
+      }
+    </select>
+  </div>
+
+  <app-card padding="dense">
+    @if (loading()) {
+      <p class="muted-note">Loading transactions…</p>
+    } @else if (visibleItems().length === 0) {
+      <p class="muted-note">No transactions yet.</p>
+    } @else {
+      <div class="ledger-list">
+        @for (item of visibleItems(); track item.entry.entryId) {
+          <button class="ledger-row" (click)="openReceipt(item.entry.transactionId)" type="button">
+            <span class="ledger-type" [class.ledger-type--credit]="item.entry.entryType === 'CREDIT'">
+              {{ item.entry.entryType === 'CREDIT' ? 'Credit' : 'Debit' }}
+            </span>
+            @if (selectedAccountId() === ALL_ACCOUNTS) {
+              <span class="ledger-account">{{ maskAccountNumber(item.accountId) }}</span>
+            }
+            <span class="ledger-date">{{ formatDateTime(item.entry.createdAt) }}</span>
+            <span class="ledger-amount" [class.ledger-amount--credit]="item.entry.entryType === 'CREDIT'">
+              {{ item.entry.entryType === 'CREDIT' ? '+' : '−' }}{{ formatInr(item.entry.amount) }}
+            </span>
+          </button>
+        }
+      </div>
+
+      <div class="pagination">
+        <button class="pagination-btn" [disabled]="!hasPrev()" (click)="prevPage()" type="button">Previous</button>
+        <span class="pagination-status">{{ currentPageLabel() }}</span>
+        <button class="pagination-btn" [disabled]="!hasNext()" (click)="nextPage()" type="button">Next</button>
+      </div>
+    }
+  </app-card>
+</div>

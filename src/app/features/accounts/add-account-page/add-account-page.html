@@ -1,0 +1,79 @@
+<div class="page">
+  <h1 class="page-title">Open New Account</h1>
+  <p class="page-sub">Choose an account type to get started. You can add money any time after opening it.</p>
+
+  <app-card>
+    <form (ngSubmit)="onSubmit()" class="form">
+      <div class="form-group">
+        <label class="label">Account type</label>
+        <div class="type-options">
+          <button
+            type="button"
+            class="type-option"
+            [class.selected]="accountType() === 'SAVINGS'"
+            (click)="accountType.set('SAVINGS')"
+          >
+            Savings
+          </button>
+          <button
+            type="button"
+            class="type-option"
+            [class.selected]="accountType() === 'CURRENT'"
+            (click)="accountType.set('CURRENT')"
+          >
+            Current
+          </button>
+          <button
+            type="button"
+            class="type-option"
+            [class.selected]="accountType() === 'JOINT'"
+            (click)="accountType.set('JOINT')"
+          >
+            Joint
+          </button>
+        </div>
+      </div>
+
+      @if (accountType() === 'JOINT') {
+        <div class="form-group">
+          <label class="label" for="jointHolder">Joint holder's full name</label>
+          <input
+            id="jointHolder"
+            type="text"
+            class="input"
+            [ngModel]="jointHolderName()"
+            (ngModelChange)="jointHolderName.set($event)"
+            name="jointHolder"
+            placeholder="Full name"
+          />
+        </div>
+      }
+
+      <div class="form-group">
+        <label class="label" for="deposit">Initial deposit (optional)</label>
+        <input
+          id="deposit"
+          type="number"
+          min="0"
+          step="0.01"
+          class="input"
+          [ngModel]="initialDeposit()"
+          (ngModelChange)="initialDeposit.set($event === '' ? null : +$event)"
+          name="deposit"
+          placeholder="0.00"
+        />
+      </div>
+
+      @if (error()) {
+        <div class="error-text">{{ error() }}</div>
+      }
+
+      <div class="form-actions">
+        <app-button variant="ghost" type="button" (clicked)="cancel()">Cancel</app-button>
+        <app-button variant="primary" type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Opening…' : 'Open Account' }}
+        </app-button>
+      </div>
+    </form>
+  </app-card>
+</div>

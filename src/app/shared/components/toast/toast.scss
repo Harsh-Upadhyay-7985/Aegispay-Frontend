@@ -1,0 +1,36 @@
+:host {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 13px 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  animation: toast-in 0.25s ease;
+}
+
+.toast--success {
+  background: var(--accent);
+}
+
+.toast--danger {
+  background: var(--danger);
+}
+
+.toast--info {
+  background: var(--text);
+}
+
+@media (max-width: 860px) {
+  :host {
+    bottom: 96px;
+  }
+}

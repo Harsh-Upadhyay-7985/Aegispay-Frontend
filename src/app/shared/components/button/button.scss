@@ -1,0 +1,71 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.btn--md {
+  padding: 13px 22px;
+  font-size: 15px;
+}
+
+.btn--lg {
+  padding: 15px 26px;
+  font-size: 15.5px;
+}
+
+.btn--primary {
+  background: var(--navy);
+  color: #fff;
+
+  &:not(:disabled):hover {
+    background: var(--navy-hover);
+  }
+}
+
+.btn--accent {
+  background: var(--accent);
+  color: var(--on-accent);
+
+  &:not(:disabled):hover {
+    background: var(--accent-hover);
+  }
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+
+  &:not(:disabled):hover {
+    background: var(--surface-alt);
+  }
+}
+
+.btn--danger-ghost {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger-soft);
+
+  &:not(:disabled):hover {
+    background: var(--danger-soft);
+  }
+}
+
+.btn--full {
+  width: 100%;
+}

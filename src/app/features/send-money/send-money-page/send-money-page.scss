@@ -1,0 +1,42 @@
+.page {
+  max-width: 520px;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.review-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.review-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.review-value {
+  font-size: 14.5px;
+  color: var(--text);
+  font-weight: 700;
+  text-align: right;
+}
+
+.review-amount {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}

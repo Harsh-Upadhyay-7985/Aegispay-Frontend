@@ -1,0 +1,58 @@
+.status-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: 20px;
+}
+
+.status-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+  max-width: 420px;
+  padding: 44px 40px;
+  text-align: center;
+
+  @media (max-width: 860px) {
+    padding: 36px 24px;
+  }
+}
+
+.status-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  margin: 0 auto 22px;
+}
+
+.status-icon--warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.status-icon--danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.status-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 10px;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.status-sub {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0 0 28px;
+}

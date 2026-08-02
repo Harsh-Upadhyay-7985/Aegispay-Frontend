@@ -1,0 +1,34 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.shell-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell-content {
+  flex: 1;
+  padding: 28px 36px 48px;
+
+  @media (max-width: 860px) {
+    padding: 18px 16px 88px;
+  }
+}
+
+.idle-banner {
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 10px 36px;
+  border-bottom: 1px solid var(--border);
+
+  @media (max-width: 860px) {
+    padding: 10px 16px;
+  }
+}

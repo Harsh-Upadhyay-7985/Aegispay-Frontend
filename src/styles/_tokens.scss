@@ -1,0 +1,79 @@
+// Design tokens translated from the AegisPay design prototype.
+// Two palettes: light (default) and dark
+// (`[data-theme="dark"]`, toggled by ThemeService), plus one theme-invariant
+// brand navy used for the sidebar and marketing hero.
+
+:root {
+  --navy: #1b2a4a;
+  --navy-hover: #101a30;
+
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-alt: #eef1f6;
+  --border: #e3e7ef;
+  --text: #16213e;
+  --text-muted: #667085;
+  --accent: #00b37e;
+  --accent-hover: #00965f;
+  --on-accent: #ffffff;
+  --accent-soft: #e1f7ee;
+  --danger: #d92d20;
+  --danger-soft: #feeceb;
+  --warning: #b54708;
+  --warning-soft: #fef0c7;
+  --info: #175cd3;
+  --info-soft: #eff4ff;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 4px 16px rgba(16, 24, 40, 0.1);
+  --shadow-lg: 0 20px 48px rgba(16, 24, 40, 0.25);
+}
+
+:root[data-theme='dark'] {
+  --bg: #0f1420;
+  --surface: #171e2e;
+  --surface-alt: #1e2637;
+  --border: #2a3448;
+  --text: #eaedf3;
+  --text-muted: #8d96ac;
+  --accent: #1fd695;
+  --accent-hover: #17b27e;
+  --on-accent: #062b20;
+  --accent-soft: rgba(31, 214, 149, 0.14);
+  --danger: #f97066;
+  --danger-soft: rgba(249, 112, 102, 0.14);
+  --warning: #fdb022;
+  --warning-soft: rgba(253, 176, 34, 0.14);
+  --info: #53b1fd;
+  --info-soft: rgba(83, 177, 253, 0.14);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.6);
+}
+
+// Respect the OS preference before ThemeService has run (it sets data-theme
+// explicitly on first load based on this same media query + any saved
+// localStorage choice, but this avoids a flash of the wrong theme while JS
+// boots).
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0f1420;
+    --surface: #171e2e;
+    --surface-alt: #1e2637;
+    --border: #2a3448;
+    --text: #eaedf3;
+    --text-muted: #8d96ac;
+    --accent: #1fd695;
+    --accent-hover: #17b27e;
+    --on-accent: #062b20;
+    --accent-soft: rgba(31, 214, 149, 0.14);
+    --danger: #f97066;
+    --danger-soft: rgba(249, 112, 102, 0.14);
+    --warning: #fdb022;
+    --warning-soft: rgba(253, 176, 34, 0.14);
+    --info: #53b1fd;
+    --info-soft: rgba(83, 177, 253, 0.14);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.6);
+  }
+}

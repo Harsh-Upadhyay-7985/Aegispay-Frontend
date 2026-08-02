@@ -1,0 +1,168 @@
+<div class="page">
+  <h1 class="page-title">Send Money</h1>
+
+  <div class="steps">
+    <span class="step-dot" [class.active]="step() === 'form'">1</span>
+    <span class="step-line"></span>
+    <span class="step-dot" [class.active]="step() === 'review'">2</span>
+    <span class="step-line"></span>
+    <span class="step-dot" [class.active]="step() === 'otp'">3</span>
+  </div>
+
+  @if (step() === 'form') {
+    <app-card>
+      @if (accountsLoading()) {
+        <p class="muted-note">Loading your accounts…</p>
+      } @else if (accounts().length === 0) {
+        <p class="muted-note">You don't have an active account to send money from.</p>
+      } @else {
+        <form class="form" (ngSubmit)="goToReview()">
+          <div class="form-group">
+            <label class="label" for="sender">From account</label>
+            <select
+              id="sender"
+              class="input"
+              [ngModel]="selectedSenderId()"
+              (ngModelChange)="selectedSenderId.set($event)"
+              name="sender"
+            >
+              <option value="" disabled>Select an account</option>
+              @for (account of accounts(); track account.accountId) {
+                <option [value]="account.accountId">
+                  {{ maskAccountNumber(account.accountId) }} — {{ formatInr(account.balance) }}
+                </option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="label" for="receiver">To account number</label>
+            <input
+              id="receiver"
+              type="text"
+              class="input"
+              [ngModel]="receiverAccountId()"
+              (ngModelChange)="receiverAccountId.set($event)"
+              name="receiver"
+              placeholder="Recipient's account number"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="label" for="amount">Amount</label>
+            <input
+              id="amount"
+              type="number"
+              min="0.01"
+              step="0.01"
+              class="input"
+              [ngModel]="amount()"
+              (ngModelChange)="amount.set($event === '' ? null : +$event)"
+              name="amount"
+              placeholder="0.00"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="label" for="note">Note (optional)</label>
+            <input
+              id="note"
+              type="text"
+              class="input"
+              [ngModel]="note()"
+              (ngModelChange)="note.set($event)"
+              name="note"
+              placeholder="What's this for?"
+              maxlength="140"
+            />
+          </div>
+
+          @if (formError()) {
+            <div class="error-text">{{ formError() }}</div>
+          }
+
+          <div class="form-actions">
+            <app-button variant="ghost" type="button" (clicked)="cancel()">Cancel</app-button>
+            <app-button variant="primary" type="submit">Review Transfer</app-button>
+          </div>
+        </form>
+      }
+    </app-card>
+  }
+
+  @if (step() === 'review' && selectedSender(); as sender) {
+    <app-card>
+      <div class="review-list">
+        <div class="review-row">
+          <span class="review-label">From</span>
+          <span class="review-value">{{ maskAccountNumber(sender.accountId) }}</span>
+        </div>
+        <div class="review-row">
+          <span class="review-label">To</span>
+          <span class="review-value">{{ maskAccountNumber(receiverAccountId()) }}</span>
+        </div>
+        <div class="review-row">
+          <span class="review-label">Amount</span>
+          <span class="review-value review-amount">{{ formatInr(amount() ?? 0) }}</span>
+        </div>
+        @if (note()) {
+          <div class="review-row">
+            <span class="review-label">Note</span>
+            <span class="review-value">{{ note() }}</span>
+          </div>
+        }
+      </div>
+
+      @if (submitError()) {
+        <div class="error-text">{{ submitError() }}</div>
+      }
+
+      <div class="form-actions">
+        <app-button variant="ghost" type="button" [disabled]="submitting()" (clicked)="backToForm()">Back</app-button>
+        <app-button variant="primary" type="button" [disabled]="submitting()" (clicked)="confirmSend()">
+          {{ submitting() ? 'Sending…' : 'Confirm & Send' }}
+        </app-button>
+      </div>
+    </app-card>
+  }
+
+  @if (step() === 'otp') {
+    <app-card>
+      <p class="otp-copy">
+        For your security, this transfer needs a one-time code. We've sent a 6-digit code — enter it below to
+        complete the transfer.
+      </p>
+
+      <div class="form-group">
+        <label class="label" for="otp">6-digit code</label>
+        <input
+          id="otp"
+          type="text"
+          inputmode="numeric"
+          maxlength="6"
+          class="input otp-input"
+          [ngModel]="otp()"
+          (ngModelChange)="otp.set($event)"
+          name="otp"
+          placeholder="000000"
+        />
+      </div>
+
+      @if (otpError()) {
+        <div class="error-text">{{ otpError() }}</div>
+      }
+      @if (resendMessage()) {
+        <div class="info-text">{{ resendMessage() }}</div>
+      }
+
+      <div class="form-actions">
+        <app-button variant="ghost" type="button" [disabled]="resending()" (clicked)="resendOtp()">
+          {{ resending() ? 'Resending…' : 'Resend Code' }}
+        </app-button>
+        <app-button variant="primary" type="button" [disabled]="verifying()" (clicked)="verifyOtp()">
+          {{ verifying() ? 'Verifying…' : 'Verify & Complete' }}
+        </app-button>
+      </div>
+    </app-card>
+  }
+</div>

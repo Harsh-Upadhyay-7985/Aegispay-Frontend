@@ -1,0 +1,68 @@
+<div class="page">
+  @if (loading()) {
+    <p class="muted-note">Loading receipt…</p>
+  } @else if (notFound()) {
+    <app-card>
+      <div class="empty-state">
+        <p>This transaction couldn't be found.</p>
+        <app-button variant="primary" (clicked)="goDashboard()">Back to Dashboard</app-button>
+      </div>
+    </app-card>
+  } @else if (transaction(); as txn) {
+    <app-card>
+      <div class="receipt-head">
+        <div class="status-icon" [class]="'status-icon--' + transactionStatusTone(txn.status)">
+          <app-icon [name]="statusIcon()" [size]="30" [strokeWidth]="1.6" />
+        </div>
+        <app-badge [tone]="transactionStatusTone(txn.status)">{{ transactionStatusLabel(txn.status) }}</app-badge>
+        <div class="receipt-amount">{{ formatInr(txn.amount) }}</div>
+      </div>
+
+      <div class="receipt-details">
+        <div class="detail-row">
+          <span class="detail-label">From</span>
+          <span class="detail-value">{{ maskAccountNumber(txn.senderAccountId) }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">To</span>
+          <span class="detail-value">{{ maskAccountNumber(txn.receiverAccountId) }}</span>
+        </div>
+        @if (txn.note) {
+          <div class="detail-row">
+            <span class="detail-label">Note</span>
+            <span class="detail-value">{{ txn.note }}</span>
+          </div>
+        }
+        @if (txn.failureReason) {
+          <div class="detail-row">
+            <span class="detail-label">Reason</span>
+            <span class="detail-value detail-value--danger">{{ txn.failureReason }}</span>
+          </div>
+        }
+        <div class="detail-row">
+          <span class="detail-label">Date</span>
+          <span class="detail-value">{{ formatDateTime(txn.createdAt) }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Transaction ID</span>
+          <span class="detail-value detail-value--mono">{{ txn.transactionId }}</span>
+        </div>
+      </div>
+    </app-card>
+
+    @if (txn.status === 'VERIFICATION_PENDING') {
+      <p class="muted-note">This transfer needs a one-time code before it can go through.</p>
+      <div class="receipt-actions">
+        <app-button variant="ghost" [full-width]="true" (clicked)="goDashboard()">Back to Dashboard</app-button>
+        <app-button variant="primary" [full-width]="true" (clicked)="resumeVerification(txn.transactionId)">
+          Enter Verification Code
+        </app-button>
+      </div>
+    } @else {
+      <div class="receipt-actions">
+        <app-button variant="ghost" [full-width]="true" (clicked)="goDashboard()">Back to Dashboard</app-button>
+        <app-button variant="primary" [full-width]="true" (clicked)="goSendAnother()">Send Another Transfer</app-button>
+      </div>
+    }
+  }
+</div>

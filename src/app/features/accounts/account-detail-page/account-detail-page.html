@@ -1,0 +1,88 @@
+<div class="page">
+  @if (loading()) {
+    <p class="muted-note">Loading account…</p>
+  } @else if (notFound()) {
+    <app-card>
+      <div class="empty-state">
+        <p>This account couldn't be found in your accounts.</p>
+        <app-button variant="primary" (clicked)="goDashboard()">Back to Dashboard</app-button>
+      </div>
+    </app-card>
+  } @else if (account(); as acct) {
+    <div class="detail-header">
+      <div>
+        <span class="account-type">{{ accountTypeLabel(acct.accountType) }}</span>
+        <h1 class="account-number">{{ maskAccountNumber(acct.accountId) }}</h1>
+      </div>
+      <app-badge [tone]="acct.status === 'ACTIVE' ? 'accent' : 'danger'">{{ acct.status }}</app-badge>
+    </div>
+
+    <app-card>
+      <div class="balance-row">
+        <div>
+          <span class="balance-label">Available balance</span>
+          <div class="balance-value">{{ formatInr(acct.balance) }}</div>
+        </div>
+        <div class="detail-actions">
+          <app-button variant="primary" (clicked)="goSend()" [disabled]="acct.status !== 'ACTIVE'">Send Money</app-button>
+          <app-button variant="ghost" (clicked)="goAddMoney()" [disabled]="acct.status !== 'ACTIVE'">Add Money</app-button>
+        </div>
+      </div>
+
+      <div class="owner-grid">
+        <div class="owner-field">
+          <span class="owner-label">Owner</span>
+          <span class="owner-value">{{ acct.ownerName || '—' }}</span>
+        </div>
+        <div class="owner-field">
+          <span class="owner-label">Email</span>
+          <span class="owner-value">{{ acct.ownerEmail || '—' }}</span>
+        </div>
+        @if (acct.jointHolderName) {
+          <div class="owner-field">
+            <span class="owner-label">Joint holder</span>
+            <span class="owner-value">{{ acct.jointHolderName }}</span>
+          </div>
+        }
+        <div class="owner-field">
+          <span class="owner-label">Opened on</span>
+          <span class="owner-value">{{ formatDateTime(acct.createdAt) }}</span>
+        </div>
+      </div>
+    </app-card>
+
+    <section class="section">
+      <h2 class="section-title">Ledger</h2>
+      <app-card padding="dense">
+        @if (ledgerLoading()) {
+          <p class="muted-note">Loading ledger…</p>
+        } @else if (ledger(); as page) {
+          @if (page.content.length === 0) {
+            <p class="muted-note">No ledger entries yet.</p>
+          } @else {
+            <div class="ledger-list">
+              @for (entry of page.content; track entry.entryId) {
+                <button class="ledger-row" (click)="openReceipt(entry.transactionId)" type="button">
+                  <span class="ledger-type" [class.ledger-type--credit]="entry.entryType === 'CREDIT'">
+                    {{ entry.entryType === 'CREDIT' ? 'Credit' : 'Debit' }}
+                  </span>
+                  <span class="ledger-date">{{ formatDateTime(entry.createdAt) }}</span>
+                  <span class="ledger-amount" [class.ledger-amount--credit]="entry.entryType === 'CREDIT'">
+                    {{ entry.entryType === 'CREDIT' ? '+' : '−' }}{{ formatInr(entry.amount) }}
+                  </span>
+                  <span class="ledger-balance">Bal: {{ formatInr(entry.balanceAfter) }}</span>
+                </button>
+              }
+            </div>
+
+            <div class="pagination">
+              <app-button variant="ghost" size="md" [disabled]="page.number === 0" (clicked)="prevPage()">Previous</app-button>
+              <span class="pagination-status">Page {{ page.number + 1 }} of {{ page.totalPages || 1 }}</span>
+              <app-button variant="ghost" size="md" [disabled]="page.number + 1 >= page.totalPages" (clicked)="nextPage()">Next</app-button>
+            </div>
+          }
+        }
+      </app-card>
+    </section>
+  }
+</div>

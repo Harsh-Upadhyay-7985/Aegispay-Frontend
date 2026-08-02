@@ -1,0 +1,88 @@
+<div class="dashboard">
+  <div class="dash-header">
+    <div>
+      <h1 class="greeting">Welcome back, {{ authStore.user()?.name || 'there' }}</h1>
+      <p class="greeting-sub">Here's what's happening across your accounts.</p>
+    </div>
+    <div class="total-balance">
+      <span class="total-balance-label">Total balance</span>
+      <span class="total-balance-value">{{ formatInr(totalBalance()) }}</span>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <button class="quick-action" (click)="goSend()" type="button">
+      <span class="quick-action-icon quick-action-icon--accent"><app-icon name="send" [size]="19" /></span>
+      <span>Send Money</span>
+    </button>
+    <button class="quick-action" (click)="goAddMoney()" type="button">
+      <span class="quick-action-icon quick-action-icon--info"><app-icon name="plus" [size]="19" /></span>
+      <span>Add Money</span>
+    </button>
+    <button class="quick-action" (click)="goNewAccount()" type="button">
+      <span class="quick-action-icon quick-action-icon--navy"><app-icon name="shield" [size]="19" /></span>
+      <span>Open New Account</span>
+    </button>
+  </div>
+
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Your Accounts</h2>
+    </div>
+
+    @if (loading()) {
+      <p class="muted-note">Loading accounts…</p>
+    } @else if (accounts().length === 0) {
+      <app-card>
+        <div class="empty-state">
+          <p>You don't have any accounts yet.</p>
+          <app-button variant="primary" (clicked)="goNewAccount()">Open Your First Account</app-button>
+        </div>
+      </app-card>
+    } @else {
+      <div class="accounts-grid">
+        @for (account of accounts(); track account.accountId) {
+          <button class="account-card" (click)="openAccount(account.accountId)" type="button">
+            <div class="account-card-top">
+              <span class="account-type">{{ accountTypeLabel(account.accountType) }}</span>
+              <app-badge [tone]="account.status === 'ACTIVE' ? 'accent' : 'danger'">{{ account.status }}</app-badge>
+            </div>
+            <div class="account-number">{{ maskAccountNumber(account.accountId) }}</div>
+            <div class="account-balance">{{ formatInr(account.balance) }}</div>
+          </button>
+        }
+      </div>
+    }
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Recent Activity</h2>
+    </div>
+
+    @if (!loading() && activity().length === 0) {
+      <app-card>
+        <p class="muted-note">No activity yet.</p>
+      </app-card>
+    } @else if (activity().length > 0) {
+      <app-card padding="dense">
+        <div class="activity-list">
+          @for (item of activity(); track item.entry.entryId) {
+            <button class="activity-row" (click)="openReceipt(item.entry.transactionId)" type="button">
+              <span class="activity-icon" [class.activity-icon--credit]="item.entry.entryType === 'CREDIT'">
+                <app-icon [name]="item.entry.entryType === 'CREDIT' ? 'plus' : 'send'" [size]="16" />
+              </span>
+              <span class="activity-meta">
+                <span class="activity-title">{{ item.entry.entryType === 'CREDIT' ? 'Money In' : 'Money Out' }}</span>
+                <span class="activity-date">{{ formatDateTime(item.entry.createdAt) }} · {{ maskAccountNumber(item.accountId) }}</span>
+              </span>
+              <span class="activity-amount" [class.activity-amount--credit]="item.entry.entryType === 'CREDIT'">
+                {{ item.entry.entryType === 'CREDIT' ? '+' : '−' }}{{ formatInr(item.entry.amount) }}
+              </span>
+            </button>
+          }
+        </div>
+      </app-card>
+    }
+  </section>
+</div>

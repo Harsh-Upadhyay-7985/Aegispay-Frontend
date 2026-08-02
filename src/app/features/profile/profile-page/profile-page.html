@@ -1,0 +1,40 @@
+<div class="page">
+  <h1 class="page-title">Profile</h1>
+
+  <app-card>
+    <div class="profile-head">
+      <app-avatar [name]="authStore.user()?.name ?? ''" [size]="56" />
+      <div class="profile-meta">
+        <span class="profile-name">{{ authStore.user()?.name || 'Unnamed user' }}</span>
+        <span class="profile-email">{{ authStore.user()?.email }}</span>
+      </div>
+      <app-badge tone="navy">{{ roleLabel(authStore.role()) }}</app-badge>
+    </div>
+
+    <div class="profile-fields">
+      <div class="profile-field">
+        <span class="profile-field-label">Full name</span>
+        <span class="profile-field-value">{{ authStore.user()?.name || '—' }}</span>
+      </div>
+      <div class="profile-field">
+        <span class="profile-field-label">Email address</span>
+        <span class="profile-field-value">{{ authStore.user()?.email || '—' }}</span>
+      </div>
+      <div class="profile-field">
+        <span class="profile-field-label">Role</span>
+        <span class="profile-field-value">{{ roleLabel(authStore.role()) }}</span>
+      </div>
+    </div>
+
+    <p class="profile-note">
+      Name, email, and password are managed through your AegisPay identity provider, not this app.
+    </p>
+
+    <div class="profile-actions">
+      <a class="external-link-btn" [href]="accountConsoleUrl" target="_blank" rel="noopener noreferrer">
+        Manage Account & Password
+      </a>
+      <app-button variant="danger-ghost" (clicked)="logout()">Log Out</app-button>
+    </div>
+  </app-card>
+</div>

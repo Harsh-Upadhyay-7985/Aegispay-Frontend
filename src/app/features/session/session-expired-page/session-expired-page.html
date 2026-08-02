@@ -1,0 +1,8 @@
+<div class="status-wrap">
+  <div class="status-card">
+    <div class="status-icon status-icon--warning"><app-icon name="clock" [size]="28" [strokeWidth]="1.6" /></div>
+    <h1 class="status-title">Your session has expired</h1>
+    <p class="status-sub">For your security, you've been logged out after a period of inactivity. Please log in again to continue.</p>
+    <app-button variant="primary" size="lg" [full-width]="true" (clicked)="goLogin()">Log In Again</app-button>
+  </div>
+</div>

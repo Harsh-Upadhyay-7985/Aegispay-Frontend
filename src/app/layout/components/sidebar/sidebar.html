@@ -1,0 +1,41 @@
+<aside class="sidebar">
+  <div class="brand">
+    <span class="shield-badge"><app-icon name="shield" [size]="18" /></span>
+    <span class="brand-word">AegisPay</span>
+  </div>
+
+  <nav class="nav-list">
+    @for (item of items(); track item.route) {
+      <a
+        class="nav-item"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: false }"
+      >
+        <app-icon [name]="item.icon" [size]="19" />
+        <span>{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="theme-toggle" (click)="theme.toggle()" type="button" title="Toggle theme">
+      @if (theme.theme() === 'dark') {
+        <app-icon name="moon" [size]="16" />
+      } @else {
+        <app-icon name="sun" [size]="16" />
+      }
+      <span>{{ theme.theme() === 'dark' ? 'Dark mode' : 'Light mode' }}</span>
+    </button>
+
+    <div class="user-card">
+      <app-avatar [name]="authStore.user()?.name ?? ''" [size]="34" />
+      <div class="user-meta">
+        <span class="user-name">{{ authStore.user()?.name || authStore.user()?.email }}</span>
+        <span class="user-role">{{ roleText() }}</span>
+      </div>
+    </div>
+
+    <button class="logout-btn" (click)="logout()" type="button">Log Out</button>
+  </div>
+</aside>

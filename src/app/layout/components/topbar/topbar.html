@@ -1,0 +1,20 @@
+<header class="topbar">
+  <div class="brand">
+    <span class="shield-badge"><app-icon name="shield" [size]="16" /></span>
+    <span class="brand-word">AegisPay</span>
+  </div>
+
+  <div class="topbar-actions">
+    <button class="icon-btn" (click)="theme.toggle()" type="button" title="Toggle theme">
+      @if (theme.theme() === 'dark') {
+        <app-icon name="moon" [size]="17" />
+      } @else {
+        <app-icon name="sun" [size]="17" />
+      }
+    </button>
+    <button class="icon-btn logout" (click)="logout()" type="button" title="Log out">
+      <app-icon name="lock" [size]="17" />
+    </button>
+    <app-avatar [name]="authStore.user()?.name ?? ''" [size]="30" />
+  </div>
+</header>
